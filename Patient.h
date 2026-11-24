@@ -51,8 +51,13 @@ public:
 
     //Other Functions
     bool isDischarged();
+
+    string PatientStatus();
+
+    string Print_Patient_Status();
+
     string Patient_Status();
-    string Print_Patient_Info();
+    void Print_Patient_Info();
 
 
 };

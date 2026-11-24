@@ -86,6 +86,44 @@ string const Patient::getDischarge() {
     return discharge;
 }
 
+bool Patient::isDischarged() {
+    if (discharge != "-1") {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+string Patient::PatientStatus() {
+    string a = "critical";
+    string b = "moderate";
+
+    string c = diagnosis;
+
+    if (c == a) {
+        return "Critical";
+    } else if (c == b) {
+        return "Moderate";
+    } else {
+        return "Stable";
+    }
+}
+
+
+void Patient::Print_Patient_Info() {
+    cout<<"FirstName: "<<firstName<<endl;
+    cout<<"LastName: "<<lastName<<endl;
+    cout<<"ID: "<<ID<<endl;
+    cout<<"Assigned Doctor: "<<endl;
+    cout<<"Bloodtype: "<<bloodtype<<endl;
+    cout<<"Diagnosis: "<<diagnosis<<endl;
+    cout<<"Date of Birth: "<<dob<<endl;
+    cout<<"Blood: "<<bloodtype<<endl;
+    cout<<"Date of admission"<< doa<<endl;
+    cout<<"Discharge: "<<discharge<<endl;
+}
+
 
 
 
