@@ -78,6 +78,7 @@ double const Doctor::getPercentageDouble() {
     return percentage_double;
 }
 
+//functions
 double Doctor::Calculate_Compensation() {
     return base_salary * (1 + percentage_double);
 
