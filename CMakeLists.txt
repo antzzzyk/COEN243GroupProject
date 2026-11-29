@@ -7,4 +7,6 @@ add_executable(COEN243GroupProject main.cpp
         Patient.cpp
         Patient.h
         Doctor.cpp
-        Doctor.h)
+        Doctor.h
+        Hospital.cpp
+        Hospital.h)
