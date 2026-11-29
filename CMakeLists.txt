@@ -5,4 +5,6 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(COEN243GroupProject main.cpp
         Patient.cpp
-        Patient.h)
+        Patient.h
+        Doctor.cpp
+        Doctor.h)
