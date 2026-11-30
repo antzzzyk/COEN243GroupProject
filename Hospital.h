@@ -21,13 +21,13 @@ public:
     void findOldestPatient();
     int CountCriticalPatients();
     int CountInPatients();
-    void doctorsBySpeciality();
-    void showPatientByID();
-    void showDoctorByID();
-    void showAssignedDoctor();
-    void showAssignedPatients();
+    void doctorsBySpeciality(string speciality);
+    void showPatientByID(long int id);
+    void showDoctorByID(long int id);
+    void showAssignedDoctor(long int patientID);
+    void showAssignedPatients(long int doctorID);
 
-    void appendPatient();
+    void appendPatient(Patient p);
     void appendDoctor();
 
 };

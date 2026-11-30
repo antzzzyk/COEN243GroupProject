@@ -46,14 +46,12 @@ Hospital::Hospital() {
         Patient patient(fname,lname,id,adoc,dateofbirth,bloodtype,diagnosis,admissiondate,discharge);
     }
 
-void Hospital::findOldestPatient(){
-        
 
-    }
 
 
 
 
 
 }
+
 
