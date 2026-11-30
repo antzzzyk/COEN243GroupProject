@@ -18,12 +18,12 @@ public:
     Hospital();
     ~Hospital();
 
-    void findOldestPatient();
+    void const findOldestPatient();
     int CountCriticalPatients();
-    int CountInPatients();
-    void doctorsBySpeciality(string speciality);
-    void showPatientByID(long int id);
-    void showDoctorByID(long int id);
+    int const CountInPatients();
+    void const doctorsBySpeciality(const string& specialty);
+    void const showPatientByID(long int id);
+    void const showDoctorByID(long int id);
     void showAssignedDoctor(long int patientID);
     void showAssignedPatients(long int doctorID);
 

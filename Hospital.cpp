@@ -45,13 +45,92 @@ Hospital::Hospital() {
         file2>> fname>> lname>> id>> adoc>>dateofbirth>>bloodtype>>diagnosis>>admissiondate>>discharge;
         Patient patient(fname,lname,id,adoc,dateofbirth,bloodtype,diagnosis,admissiondate,discharge);
     }
-
-
-
-
-
-
-
 }
+
+Hospital::~Hospital() {
+    delete patients;
+    delete doctors;
+}
+
+//Find the oldest patient in the hospital by comparing with each member of the vector, printing the patient info after.
+void const Hospital::findOldestPatient() {
+    int oldestPatient = 0;
+    for (int i = 1; i < (int)patients->size(); i++) {
+        if ((*patients)[i].getDateOfBirth() > (*patients)[oldestPatient].getDateOfBirth()) {
+            oldestPatient = i;
+        }
+    }
+    (*patients)[oldestPatient].Print_Patient_Info();
+}
+
+
+int Hospital::CountCriticalPatients() {
+    int count = 0;
+    for (Patient& p : *patients) {
+        if (p.getDiagnosis() == "critical") {
+            count++;
+        }
+
+
+    }
+    return count;
+}
+
+int const Hospital::CountInPatients() {
+    int count = 0;
+    for (Patient& p : *patients) {
+        if (!p.isDischarged()) {
+            count++;
+        }
+    }
+    return count;
+}
+
+void const Hospital::doctorsBySpeciality(const string& specialty)  {
+    string wanted = specialty;
+    for (char& ch : wanted) {
+        ch = tolower(ch);
+    }
+
+    bool found = false;
+    for (Doctor& doc : *doctors) {
+        string current = doc.getSpeciality();
+        for (char& ch : current) {
+            ch = tolower(ch);
+        }
+        if (current == wanted) {
+            doc.Print_Doctor_Info();
+            cout << endl;
+            found = true;
+        }
+    }
+    if (!found) {
+        cout << "No doctors in " << specialty << endl;
+    }
+}
+
+void const Hospital::showPatientByID(long int id) {
+    for (Patient& p : *patients) {
+        if (p.getID() == id) {
+            p.Print_Patient_Info();
+            return;
+        }
+
+    }
+    cout<<"Patient with ID "<<id<<" not found"<<endl;
+}
+
+void const Hospital::showDoctorByID(long int id) {
+    for (Doctor& doc : *doctors) {
+        if (doc.getId() == id) {
+            doc.Print_Doctor_Info();
+            return;
+        }
+    }
+    cout<<"Doctor with ID "<<id<<" not found"<<endl;
+}
+
+
+
 
 

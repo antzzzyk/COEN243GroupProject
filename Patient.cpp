@@ -99,11 +99,15 @@ string Patient::PatientStatus() {
     string a = "critical";
     string b = "moderate";
 
-    string c = diagnosis;
+    string d = diagnosis;
 
-    if (c == a) {
+    for (char& ch : d) {
+        ch = tolower(ch);
+    }
+
+    if (d.find(a) != string::npos) {
         return "Critical";
-    } else if (c == b) {
+    } else if (d.find(b) != string::npos) {
         return "Moderate";
     } else {
         return "Stable";
