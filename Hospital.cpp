@@ -5,55 +5,113 @@
 #include "Hospital.h"
 #include <iostream>
 #include <fstream>
-#include <iomanip>
 #include <stdexcept>
+#include <cctype>
+#include <iomanip>
 
+using namespace std;
 
 Hospital::Hospital() {
-    patients = new vector<Patient>;
-    doctors = new vector<Doctor>;
 
-    //read doctors
-    ifstream file1("text_files/doctors.txt");
-    int n;
-    file1 >> n;
+    patients = nullptr;
+    doctors = nullptr;
 
-    for (int i = 0; i < n; i++) {
-        string fname;
-        string lname;
-        int id;
-        string speciality;
-        int experience;
-        double bsalary;
-        double percentagebonus;
+    try{
+        //read doctors
+        ifstream file1("text_files/doctors.txt");
+        int n;
+        
+        if (!file1.is_open()) {
+            throw runtime_error("Failed to open doctors.txt");
+        }
 
-        file1 >> fname >> lname >> id >> quoted(speciality) >> experience >> bsalary >> percentagebonus;
-        Doctor doc(fname, lname, id, speciality, experience, bsalary, percentagebonus);
-        doctors -> push_back(doc);
-    }
+        if (!(file1 >> n) || n < 0) {
+            throw runtime_error("Invalid number of doctors in doctors.txt");
+        }
 
-    //read patients
-    ifstream file2("text_files/patients.txt");
-    int m;
-    file2 >> m;
+        doctors = new vector<Doctor>();
 
-    for (int i = 0; i < m; i++) {
-        string fname;
-        string lname;
-        long int id;
-        long int adoc;
-        string dateofbirth;
-        string bloodtype;
-        string diagnosis;
-        string admissiondate;
-        string discharge;
+        for (int i = 0; i < n; i++) {
+            string fname;
+            string lname;
+            int id;
+            string speciality;
+            int experience;
+            double bsalary;
+            double percentagebonus;
 
-        file2 >> fname >> lname >> id >> adoc >> dateofbirth >> bloodtype >> quoted(diagnosis) >> admissiondate >> discharge;
-        Patient patient(fname,lname,id,adoc,dateofbirth,
-            bloodtype,diagnosis,admissiondate,discharge);
-        patients->push_back(patient);
+            if (!(file1 >> fname >> lname >> id >> quoted(speciality) >> experience >> bsalary >> percentagebonus)) {
+                throw runtime_error("Invalid doctor data in doctors.txt");
+            }
+            
+            if (id < 10000000 || id > 99999999) {
+                throw runtime_error("Invalid doctor ID");
+            }
+
+            if (experience < 0 || bsalary < 0) {
+                throw runtime_error("Invalid doctor information");
+            }
+
+            if (percentagebonus < 0 || percentagebonus > 1) {
+                throw runtime_error("Invalid bonus percentage");
+            }
+            
+            Doctor doc(fname, lname, id, speciality, experience, bsalary, percentagebonus);
+            doctors -> push_back(doc);
+        }
+
+        //read patients
+        ifstream file2("text_files/patients.txt");
+        int m;
+
+        if (!file2.is_open()) {
+            throw runtime_error("Failed to open patients.txt");
+        }
+
+        if (!(file2 >> m) || m < 0) {
+            throw runtime_error("Invalid number of patients in patients.txt");
+        }
+
+        patients = new vector<Patient>();
+
+        for (int i = 0; i < m; i++) {
+            string fname;
+            string lname;
+            long int id;
+            long int adoc;
+            string dateofbirth;
+            string bloodtype;
+            string diagnosis;
+            string admissiondate;
+            string discharge;
+
+            if (!(file2 >> fname >> lname >> id >> adoc
+                        >> dateofbirth >> bloodtype >> quoted(diagnosis)
+                        >> admissiondate >> discharge)) {
+                throw runtime_error("Invalid patient record");
+            }
+
+            if (id < 10000000 || id > 99999999) {
+                throw runtime_error("Invalid patient ID");
+            }
+
+            if (adoc != -1 &&
+                (adoc < 10000000 || adoc > 99999999)) {
+                throw runtime_error("Invalid assigned doctor ID");
+            }
+
+            Patient patient(fname,lname,id,adoc,dateofbirth,bloodtype,diagnosis,admissiondate,discharge);
+            patients -> push_back(patient);
+        }
+    } 
+    
+    catch (...) {
+        delete patients;
+        delete doctors;
+        throw; // rethrow the exception
     }
 }
+
 
 Hospital::~Hospital() {
     delete patients;
@@ -63,7 +121,14 @@ Hospital::~Hospital() {
 //Find the oldest patient in the hospital by comparing with each member of the vector, printing the patient info after.
 void const Hospital::findOldestPatient() {
     int oldestPatient = 0;
+
+    if (patients->empty()) {
+        cout << "No patients available" << endl;
+        return;
+    }
+
     for (int i = 1; i < (int)patients->size(); i++) {
+        if ((*patients)[i].getDateOfBirth() < (*patients)[oldestPatient].getDateOfBirth()) {
         if ((*patients)[i].getDateOfBirth() < (*patients)[oldestPatient].getDateOfBirth()) {
             oldestPatient = i;
         }
@@ -75,7 +140,7 @@ void const Hospital::findOldestPatient() {
 int Hospital::CountCriticalPatients() {
     int count = 0;
     for (Patient& p : *patients) {
-        if (p.getDiagnosis() == "Critical") {
+        if (p.PatientStatus() == "Critical") {
             count++;
         }
 
@@ -107,8 +172,7 @@ void const Hospital::doctorsBySpeciality(const string& specialty)  {
             ch = tolower(ch);
         }
         if (current == wanted) {
-            doc.Print_Doctor_Info();
-            cout << endl;
+            cout << doc.getFirstName() << " " << doc.getLastName() << endl;
             found = true;
         }
     }
@@ -149,8 +213,8 @@ void const Hospital::showAssignedDoctor(long int patientID) {
             }
             return;
         }
-
     }
+
     cout<<"Invalid Patient ID."<<endl;
 
 }
@@ -158,22 +222,33 @@ void const Hospital::showAssignedDoctor(long int patientID) {
 void const Hospital::showAssignedPatients(long int doctorID) {
     bool patient = false;
     for (Patient& p : *patients) {
-        if (p.getAssignedDoc() == doctorID) {
+        if (p.getAssignedDoc() == doctorID && doctorID != -1) {
             p.Print_Patient_Info();
-            cout<<endl;
+            cout << endl;
             patient = true;
 
         }
 
     }
-    cout<<"No patients assigned to this doctor."<<endl;
+
+    if (!patient) {
+        cout<<"No patients assigned to this doctor."<<endl;
+    }
 }
 
 
 void Hospital::appendPatient(const Patient& patient) {
     ofstream file("text_files/patients.txt");
+    ofstream file("text_files/patients.txt");
     patients -> push_back(patient);
-    file << patients -> size()<<endl;
+
+    if (!file.is_open()) {
+        patients -> pop_back(); // Remove the patient if file cannot be opened
+        throw runtime_error("Failed to open patients.txt");
+    }
+
+    file << patients -> size() << endl;
+
     for (Patient& p : *patients) {
         file<< p.getFirstName() << " "
         << p.getLastName() << " "
@@ -181,18 +256,46 @@ void Hospital::appendPatient(const Patient& patient) {
         << p.getAssignedDoc() << " "
         << p.getDateOfBirth() << " "
         << p.getBloodtype() << " "
-        << p.getDiagnosis() << " "
+        << quoted(p.getDiagnosis()) << " "
         << p.getDateOfAdmission() << " "
         << p.getDischarge() << endl;
     }
 
+    file.close();
+
+    if (file.fail()) {
+        patients -> pop_back(); // Remove the patient if writing to file fails
+        throw runtime_error("Failed to save patient information");
+    }
 }
 
 void Hospital::appendDoctor(const Doctor& doctor) {
     ofstream file("text_files/doctors.txt");
+    ofstream file("text_files/doctors.txt");
     doctors -> push_back(doctor);
 
+    if (!file.is_open()) {
+        doctors -> pop_back(); // Remove the doctor if file cannot be opened
+        throw runtime_error("Failed to open doctors.txt");
+    }
+
     file<< doctors -> size()<<endl;
-    for (Doctor& doc : *doctors) {} //to complete
+
+    for (Doctor& doc : *doctors) {
+        file<< doc.getFirstName() << " "
+        << doc.getLastName() << " "
+        << doc.getId() << " "
+        << quoted(doc.getSpeciality()) << " "
+        << doc.getYearsOfExperience() << " "
+        << doc.getBaseSalary() << " "
+        << doc.getPercentageDouble() << endl;
+    }
+
+    file.close();
+
+    if (file.fail()) {
+        doctors -> pop_back(); // Remove the doctor if writing to file fails
+        throw runtime_error("Failed to save doctor information");
+    }
 
 }
