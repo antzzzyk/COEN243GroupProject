@@ -165,7 +165,6 @@ void const Hospital::showAssignedPatients(long int doctorID) {
 void Hospital::appendPatient(const Patient& patient) {
     ofstream file("patients.txt");
     patients -> push_back(patient);
-
     file << patients -> size()<<endl;
     for (Patient& p : *patients) {
         file<< p.getFirstName() << " "
@@ -179,6 +178,13 @@ void Hospital::appendPatient(const Patient& patient) {
         << p.getDischarge() << endl;
     }
 
+}
 
+void Hospital::appendDoctor(const Doctor& doctor) {
+    ofstream file("doctors.txt");
+    doctors -> push_back(doctor);
+
+    file<< doctors -> size()<<endl;
+    for (Doctor& doc : *doctors) {}
 
 }

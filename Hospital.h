@@ -28,7 +28,7 @@ public:
     void const showAssignedPatients(long int doctorID);
 
     void appendPatient(const Patient& p);
-    void appendDoctor();
+    void appendDoctor(const Doctor& d);
 
 };
 
