@@ -24,8 +24,8 @@ public:
     void const doctorsBySpeciality(const string& specialty);
     void const showPatientByID(long int id);
     void const showDoctorByID(long int id);
-    void showAssignedDoctor(long int patientID);
-    void showAssignedPatients(long int doctorID);
+    void const showAssignedDoctor(long int patientID);
+    void const showAssignedPatients(long int doctorID);
 
     void appendPatient(Patient p);
     void appendDoctor();

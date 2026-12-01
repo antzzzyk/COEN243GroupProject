@@ -130,7 +130,11 @@ void const Hospital::showDoctorByID(long int id) {
     cout<<"Doctor with ID "<<id<<" not found"<<endl;
 }
 
+void const Hospital::showAssignedDoctor(long int patientID) {
 
+}
+
+void const Hospital::showAssignedPatients(long int patientID) {}
 
 
 
