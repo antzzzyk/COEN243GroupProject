@@ -3,6 +3,7 @@
 //
 
 #include "Patient.h"
+#include <cctype>
 using namespace std;
 Patient::Patient() {
     firstName = "";
@@ -16,7 +17,7 @@ Patient::Patient() {
     discharge = "";
 }
 
-Patient::Patient(string fn, string ln, int i, int ad,
+Patient::Patient(string fn, string ln, long int i,long int ad,
         string birth, string btype, string diag, string admi, string dis) {
     firstName = fn;
     lastName = ln;
@@ -43,8 +44,8 @@ void Patient::setAssignedDoc(long int i) {
     adoc = i;
 }
 
-void Patient::setDob(string dob) {
-    dob = dob;
+void Patient::setDob(string date) {
+    dob = date;
 }
 void Patient::setBloodtype(string btype) {
     bloodtype = btype;
@@ -79,6 +80,11 @@ string const Patient::getDateOfBirth() {
 string const Patient::getBloodtype() {
     return bloodtype;
 }
+string const Patient::getDiagnosis() {
+    return diagnosis;
+}
+
+
 string const Patient::getDateOfAdmission() {
     return doa;
 }
@@ -116,17 +122,17 @@ string Patient::PatientStatus() {
 
 
 void Patient::Print_Patient_Info() {
-    cout<<"FirstName: "<<firstName<<endl;
-    cout<<"LastName: "<<lastName<<endl;
-    cout<<"ID: "<<ID<<endl;
-    cout<<"Assigned Doctor: "<<endl;
-    cout<<"Bloodtype: "<<bloodtype<<endl;
-    cout<<"Diagnosis: "<<diagnosis<<endl;
-    cout<<"Date of Birth: "<<dob<<endl;
-    cout<<"Blood: "<<bloodtype<<endl;
-    cout<<"Date of admission"<< doa<<endl;
-    cout<<"Discharge: "<<discharge<<endl;
+    cout << "First name: " << firstName << endl;
+    cout << "Last name: " << lastName << endl;
+    cout << "ID: " << ID << endl;
+    cout << "Assigned doctor: " << adoc << endl;
+    cout << "Date of birth: " << dob << endl;
+    cout << "Blood type: " << bloodtype << endl;
+    cout << "Diagnosis: " << diagnosis << endl;
+    cout << "Date of admission: " << doa << endl;
+    cout << "Discharge: " << discharge << endl;
 }
+
 
 
 

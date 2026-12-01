@@ -24,7 +24,7 @@ public:
     //Constructors (Default & with Parameters)
     Patient();
 
-    Patient(string fn, string ln, int i, int ad,
+    Patient(string fn, string ln, long int i, long int ad,
         string birth, string btype, string diag, string admi, string dis);
 
     //Setters
