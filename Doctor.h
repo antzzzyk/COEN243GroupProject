@@ -40,7 +40,7 @@ public:
     double const getBaseSalary();
     double const getPercentageDouble();
 
-    double Calculate_Compensation();
+    double const Calculate_Compensation() ;
     void Print_Doctor_Info();
 
 

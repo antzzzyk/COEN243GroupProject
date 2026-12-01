@@ -6,6 +6,7 @@
 #include <iostream>
 #include <fstream>
 
+
 Hospital::Hospital() {
     //read doctors
     ifstream file1("doctors.txt");
@@ -131,10 +132,53 @@ void const Hospital::showDoctorByID(long int id) {
 }
 
 void const Hospital::showAssignedDoctor(long int patientID) {
+    for (Patient& p : *patients) {
+        if (p.getID() == patientID) {
+            if (p.getAssignedDoc() == -1) {
+                cout<<"No assigned doctor for this patient."<<endl;
+
+            } else {
+                showDoctorByID(p.getAssignedDoc());
+            }
+            return;
+        }
+        cout<<"Invalid Patient ID."<<endl;
+    }
 
 }
 
-void const Hospital::showAssignedPatients(long int patientID) {}
+void const Hospital::showAssignedPatients(long int doctorID) {
+    bool patient = false;
+    for (Patient& p : *patients) {
+        if (p.getID() == doctorID) {
+            p.Print_Patient_Info();
+            cout<<endl;
+            patient = true;
+
+        }
+
+    }
+    cout<<"No patients assigned to this doctor."<<endl;
+}
+
+
+void Hospital::appendPatient(const Patient& patient) {
+    ofstream file("patients.txt");
+    patients -> push_back(patient);
+
+    file << patients -> size()<<endl;
+    for (Patient& p : *patients) {
+        file<< p.getFirstName() << " "
+        << p.getLastName() << " "
+        << p.getID() << " "
+        << p.getAssignedDoc() << " "
+        << p.getDateOfBirth() << " "
+        << p.getBloodtype() << " "
+        << p.getDiagnosis() << " "
+        << p.getDateOfAdmission() << " "
+        << p.getDischarge() << endl;
+    }
 
 
 
+}

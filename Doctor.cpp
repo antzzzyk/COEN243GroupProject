@@ -21,11 +21,12 @@ Doctor::Doctor() {
 Doctor::Doctor(string fn, string ln, int id, string speciality, int experience, double base_salary, double percentage_double) {
     firstname = fn;
     lastname = ln;
-    id = id;
-    speciality = speciality;
+    this->id = id;
+    this->speciality = speciality;
     yearsofexperience = experience;
-    base_salary = base_salary;
-    percentage_double = percentage_double;
+    this->base_salary = base_salary;
+    this->percentage_double = percentage_double;
+
 }
 
 //Setters
@@ -39,18 +40,18 @@ void Doctor::setId(int id) {
     this->id = id;
 }
 void Doctor::setSpeciality(string speciality) {
-    speciality = speciality;
+    this->speciality = speciality;
 }
 
 void Doctor::setYearsOfExperience(int yearsofexperience) {
-    yearsofexperience = yearsofexperience;
+    this->yearsofexperience = yearsofexperience;
 }
 
 void Doctor::setBaseSalary(double base_salary) {
-    base_salary = base_salary;
+    this->base_salary = base_salary;
 }
 void Doctor::setPercentageDouble(double percentage_double) {
-    percentage_double = percentage_double;
+    this->percentage_double = percentage_double;
 }
 
 
@@ -79,7 +80,7 @@ double const Doctor::getPercentageDouble() {
 }
 
 //functions
-double Doctor::Calculate_Compensation() {
+double const Doctor::Calculate_Compensation()  {
     return base_salary * (1 + percentage_double);
 
 }
