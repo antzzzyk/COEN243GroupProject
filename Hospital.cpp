@@ -5,11 +5,16 @@
 #include "Hospital.h"
 #include <iostream>
 #include <fstream>
+#include <iomanip>
+#include <stdexcept>
 
 
 Hospital::Hospital() {
+    patients = new vector<Patient>;
+    doctors = new vector<Doctor>;
+
     //read doctors
-    ifstream file1("doctors.txt");
+    ifstream file1("text_files/doctors.txt");
     int n;
     file1 >> n;
 
@@ -22,13 +27,13 @@ Hospital::Hospital() {
         double bsalary;
         double percentagebonus;
 
-        file1>> fname >> lname >> id >> speciality >> experience >> bsalary >> percentagebonus;
+        file1 >> fname >> lname >> id >> quoted(speciality) >> experience >> bsalary >> percentagebonus;
         Doctor doc(fname, lname, id, speciality, experience, bsalary, percentagebonus);
         doctors -> push_back(doc);
     }
 
     //read patients
-    ifstream file2("patients.txt");
+    ifstream file2("text_files/patients.txt");
     int m;
     file2 >> m;
 
@@ -43,8 +48,10 @@ Hospital::Hospital() {
         string admissiondate;
         string discharge;
 
-        file2>> fname>> lname>> id>> adoc>>dateofbirth>>bloodtype>>diagnosis>>admissiondate>>discharge;
-        Patient patient(fname,lname,id,adoc,dateofbirth,bloodtype,diagnosis,admissiondate,discharge);
+        file2 >> fname >> lname >> id >> adoc >> dateofbirth >> bloodtype >> quoted(diagnosis) >> admissiondate >> discharge;
+        Patient patient(fname,lname,id,adoc,dateofbirth,
+            bloodtype,diagnosis,admissiondate,discharge);
+        patients->push_back(patient);
     }
 }
 
@@ -57,7 +64,7 @@ Hospital::~Hospital() {
 void const Hospital::findOldestPatient() {
     int oldestPatient = 0;
     for (int i = 1; i < (int)patients->size(); i++) {
-        if ((*patients)[i].getDateOfBirth() > (*patients)[oldestPatient].getDateOfBirth()) {
+        if ((*patients)[i].getDateOfBirth() < (*patients)[oldestPatient].getDateOfBirth()) {
             oldestPatient = i;
         }
     }
@@ -68,7 +75,7 @@ void const Hospital::findOldestPatient() {
 int Hospital::CountCriticalPatients() {
     int count = 0;
     for (Patient& p : *patients) {
-        if (p.getDiagnosis() == "critical") {
+        if (p.getDiagnosis() == "Critical") {
             count++;
         }
 
@@ -142,15 +149,16 @@ void const Hospital::showAssignedDoctor(long int patientID) {
             }
             return;
         }
-        cout<<"Invalid Patient ID."<<endl;
+
     }
+    cout<<"Invalid Patient ID."<<endl;
 
 }
 
 void const Hospital::showAssignedPatients(long int doctorID) {
     bool patient = false;
     for (Patient& p : *patients) {
-        if (p.getID() == doctorID) {
+        if (p.getAssignedDoc() == doctorID) {
             p.Print_Patient_Info();
             cout<<endl;
             patient = true;
@@ -163,7 +171,7 @@ void const Hospital::showAssignedPatients(long int doctorID) {
 
 
 void Hospital::appendPatient(const Patient& patient) {
-    ofstream file("patients.txt");
+    ofstream file("text_files/patients.txt");
     patients -> push_back(patient);
     file << patients -> size()<<endl;
     for (Patient& p : *patients) {
@@ -181,10 +189,10 @@ void Hospital::appendPatient(const Patient& patient) {
 }
 
 void Hospital::appendDoctor(const Doctor& doctor) {
-    ofstream file("doctors.txt");
+    ofstream file("text_files/doctors.txt");
     doctors -> push_back(doctor);
 
     file<< doctors -> size()<<endl;
-    for (Doctor& doc : *doctors) {}
+    for (Doctor& doc : *doctors) {} //to complete
 
 }

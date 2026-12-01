@@ -10,3 +10,5 @@ add_executable(COEN243GroupProject main.cpp
         Doctor.h
         Hospital.cpp
         Hospital.h)
+
+file(COPY ${CMAKE_SOURCE_DIR}/text_files DESTINATION ${CMAKE_BINARY_DIR})
