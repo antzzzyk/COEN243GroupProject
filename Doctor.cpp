@@ -2,6 +2,7 @@
 // Created by ant on 2026-11-29.
 //
 
+//doctor class
 #include "Doctor.h"
 
 #include <iostream>
