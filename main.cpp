@@ -34,7 +34,22 @@ int main() {
     hos.showDoctorByID(m);
 
     //testing the showAssigned doctor of a patient
+    long int p;
+    cout<<"Enter patient ID: "<<endl;
+    cin>>p;
+    hos.showAssignedDoctor(p);
 
+    //testing show Assigned patients
+    long int d;
+    cout<<"Enter doctor ID: "<<endl;
+    cin>>d;
+    hos.showAssignedPatients(d);
+
+
+    //Adding a new patient in the system (writing on the text file)
+
+
+    //Adding a new doctor in the system (writing on the text file)
 
 
 
