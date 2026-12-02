@@ -129,7 +129,6 @@ void const Hospital::findOldestPatient() {
 
     for (int i = 1; i < (int)patients->size(); i++) {
         if ((*patients)[i].getDateOfBirth() < (*patients)[oldestPatient].getDateOfBirth()) {
-        if ((*patients)[i].getDateOfBirth() < (*patients)[oldestPatient].getDateOfBirth()) {
             oldestPatient = i;
         }
     }
@@ -137,7 +136,7 @@ void const Hospital::findOldestPatient() {
 }
 
 
-int Hospital::CountCriticalPatients() {
+int Hospital::CountCriticalPatients(){
     int count = 0;
     for (Patient& p : *patients) {
         if (p.PatientStatus() == "Critical") {
@@ -239,7 +238,6 @@ void const Hospital::showAssignedPatients(long int doctorID) {
 
 void Hospital::appendPatient(const Patient& patient) {
     ofstream file("text_files/patients.txt");
-    ofstream file("text_files/patients.txt");
     patients -> push_back(patient);
 
     if (!file.is_open()) {
@@ -270,7 +268,6 @@ void Hospital::appendPatient(const Patient& patient) {
 }
 
 void Hospital::appendDoctor(const Doctor& doctor) {
-    ofstream file("text_files/doctors.txt");
     ofstream file("text_files/doctors.txt");
     doctors -> push_back(doctor);
 
