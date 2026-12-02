@@ -237,11 +237,19 @@ void const Hospital::showAssignedPatients(long int doctorID) {
 
 
 void Hospital::appendPatient(const Patient& patient) {
+    Patient tmp = patient;
+    for (Patient& p : *patients) {
+        if (p.getID() == tmp.getID()) {
+            cout << "A patient with ID " << tmp.getID() << " already exists." << endl;
+            return;
+        }
+    }
+
     ofstream file("text_files/patients.txt");
     patients -> push_back(patient);
 
     if (!file.is_open()) {
-        patients -> pop_back(); // Remove the patient if file cannot be opened
+        patients -> pop_back();
         throw runtime_error("Failed to open patients.txt");
     }
 
@@ -262,12 +270,19 @@ void Hospital::appendPatient(const Patient& patient) {
     file.close();
 
     if (file.fail()) {
-        patients -> pop_back(); // Remove the patient if writing to file fails
+        patients -> pop_back();
         throw runtime_error("Failed to save patient information");
     }
 }
 
 void Hospital::appendDoctor(const Doctor& doctor) {
+    Doctor tmp = doctor;
+    for (Doctor& d : *doctors) {
+        if (d.getId() == tmp.getId()) {
+            cout << "A doctor with ID " << tmp.getId() << " already exists." << endl;
+            return;
+        }
+    }
     ofstream file("text_files/doctors.txt");
     doctors -> push_back(doctor);
 
